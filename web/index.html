@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hermes Plugin Starter Kit · Aimantas</title>
+    <meta
+      name="description"
+      content="Generate a Hermes Agent Python tool, a Desktop page, or both. Inspect the source and download a named project with tests. No account or build step required."
+    />
+    <link rel="canonical" href="https://hermes-starter.aimantas.com/" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta property="og:title" content="Hermes Plugin Starter Kit by Aimantas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hermes-starter.aimantas.com/" />
+    <meta
+      property="og:description"
+      content="Build your first Hermes Agent plugin from a working word counter. Choose a tool, a page, or both."
+    />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://aimantas.com/">Aimantas<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="#guide">Setup guide</a
+        ><a href="https://github.com/aimantas/hermes-plugin-starter-kit"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">Developer tools <b>/</b> Hermes Agent</div>
+        <h1>Hermes Plugin <em>Starter Kit</em></h1>
+        <p>
+          Start with a working word counter. Turn it into a tool for your agent,
+          a page in Hermes Desktop, or both.
+        </p>
+      </div>
+      <p id="fallback">
+        <a href="/word-counter.zip" download>Download the sample ZIP</a> or
+        <a href="https://github.com/aimantas/hermes-plugin-starter-kit"
+          >read the source on GitHub</a
+        >. Enable JavaScript to customize it.
+      </p>
+      <div class="bench" hidden>
+        <section class="settings" aria-label="Project settings">
+          <h2>What do you want to build?</h2>
+          <div class="choices" role="group" aria-label="Plugin type">
+            <button data-mode="tool" aria-pressed="false">
+              <span class="symbol" aria-hidden="true">&gt;_</span
+              ><span>Agent tool<small>Python function for chat</small></span>
+            </button>
+            <button data-mode="page" aria-pressed="false">
+              <span class="symbol" aria-hidden="true">◫</span
+              ><span
+                >Desktop page<small>JavaScript page in the sidebar</small></span
+              >
+            </button>
+            <button data-mode="both" aria-pressed="true">
+              <span class="symbol" aria-hidden="true">{ }</span
+              ><span
+                >Tool + page<small>One package, two ways to count</small></span
+              >
+            </button>
+          </div>
+          <label for="slug">Plugin ID</label
+          ><input
+            id="slug"
+            value="word-counter"
+            autocapitalize="none"
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="hint error"
+          />
+          <p id="hint">
+            Use 2–40 lowercase letters, digits or hyphens. Start with a letter.
+          </p>
+          <p id="error" role="alert" hidden>
+            Choose a valid, non-reserved ID like daily-notes. Use single hyphens
+            between words.
+          </p>
+          <button id="download" class="primary">
+            Download ZIP <span aria-hidden="true">↓</span>
+          </button>
+          <p id="note" role="status">
+            Your project is generated in this browser.
+          </p>
+        </section>
+        <section class="work" aria-label="Project preview">
+          <div class="tabs">
+            <button id="demo" aria-pressed="true">Try example</button
+            ><button id="source" aria-pressed="false">Source files</button
+            ><span id="total"></span>
+          </div>
+          <div id="example">
+            <div class="meta">
+              <span>Browser preview</span><span id="kind"></span>
+            </div>
+            <h2 id="title"></h2>
+            <label for="text"
+              >Edit the sample text to see the count change.</label
+            >
+            <textarea id="text" spellcheck="false" maxlength="100000" rows="4">
+Small tools save time.</textarea>
+            <div class="result">
+              <output for="text"></output><button id="reset">Reset text</button>
+            </div>
+            <p id="about"></p>
+          </div>
+          <div id="editor" hidden>
+            <div class="files">
+              <select id="file" aria-label="Source file"></select
+              ><button id="copy">Copy file</button>
+            </div>
+            <pre tabindex="0" id="body"></pre>
+          </div>
+          <div class="folder">
+            <svg aria-hidden="true" viewBox="0 0 24 20" width="19" height="16">
+              <path
+                d="M1 2h8l3 3h11v13H1z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              /></svg
+            ><span id="folder"></span><span>MIT</span>
+          </div>
+        </section>
+      </div>
+      <section id="guide">
+        <div>
+          <div class="eyebrow">After download</div>
+          <h2>Run it locally</h2>
+          <p id="needs">
+            Use Hermes Agent 1.0.3 or later. Python runs the tool. Node 20+ runs
+            the Desktop test.
+          </p>
+          <a href="https://github.com/aimantas/hermes-plugin-starter-kit"
+            >Read the GitHub guide ↗</a
+          >
+        </div>
+        <div class="steps">
+          <h3>1. Unzip and check the files</h3>
+          <p>
+            Open a terminal in the folder that contains the extracted project.
+            Read the source before running it.
+          </p>
+          <pre id="commands" tabindex="0">
+cd word-counter
+python3 -m unittest discover -s tests
+hermes plugins doctor . --ci
+hermes plugins validate .
+node --test tests/desktop.mjs</pre>
+          <h3>2. Load your plugin</h3>
+          <p id="load">
+            Follow the README in the ZIP. Use a development profile and a new
+            folder so you don’t replace an existing plugin.
+          </p>
+          <h3>3. Make your first change</h3>
+          <p id="change">
+            Edit the counter and run the tests again. The README explains what
+            to change and how to remove the example.
+          </p>
+          <details>
+            <summary>What does the example access?</summary>
+            <p>
+              The preview runs in this tab. The downloaded code counts words and
+              Unicode code points in memory. It doesn’t read files, save text or
+              make network calls. Text you put in a Hermes chat may still go to
+              your model provider.
+            </p>
+          </details>
+          <details>
+            <summary>How do I publish my own plugin?</summary>
+            <p>
+              Choose an original ID and update the code, tests, license notices
+              and README. Document permissions and costs. Publish your reviewed
+              files in your own repository. The
+              <a
+                href="https://hermesagent.com/docs/developer-guide/plugins/catalog-submission"
+                >official catalog</a
+              >
+              requires a separate review.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <strong>Aimantas.</strong> Managed by humans - Built by AI.<br />Independent
+        project. Not affiliated with Nous Research.
+      </div>
+      <nav aria-label="Documentation">
+        <a href="https://hermesagent.com/docs/user-guide/features/plugins"
+          >Plugin docs ↗</a
+        ><a
+          href="https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk"
+          >Desktop SDK ↗</a
+        ><a
+          href="https://github.com/aimantas/hermes-plugin-starter-kit/blob/main/LICENSE"
+          >MIT license</a
+        >
+      </nav>
+    </footer>
+  </body>
+</html>
